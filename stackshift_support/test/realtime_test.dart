@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:stackshift_support/stackshift_support.dart';
@@ -6,6 +7,14 @@ import 'fixture.dart';
 import 'stream_fixture.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_timezone'),
+          (_) async => 'Africa/Lagos',
+        );
+  });
   Future<http.Response> room(http.Request request) async {
     final path = request.url.path;
     if (request.method == 'PUT') return jsonResponse({});
