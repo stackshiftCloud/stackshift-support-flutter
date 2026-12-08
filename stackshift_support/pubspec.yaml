@@ -1,0 +1,29 @@
+name: stackshift_support
+description: Headless client and Material conversation UI for Stackshift Support customer messaging, help articles and calls.
+version: 0.1.0
+homepage: https://stackshift.cloud
+repository: https://github.com/stackshiftCloud/stackshift-support-flutter/tree/main/stackshift_support
+issue_tracker: https://github.com/stackshiftCloud/stackshift-support-flutter/issues
+topics:
+  - support
+  - chat
+  - customer-support
+  - messaging
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.38.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.6.0
+  crypto: ^3.0.7
+  file_picker: ^8.3.7
+  flutter_secure_storage: ^10.2.0
+  audio_waveforms: ^2.0.2
+  flutter_timezone: ^5.1.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0
