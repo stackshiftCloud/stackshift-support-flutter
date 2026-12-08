@@ -22,7 +22,12 @@ await StackshiftSupportCalls.configureClient(
 
 Host setup:
 
-- iOS 16 or later. Add `NSMicrophoneUsageDescription` to `Info.plist`, then `pod install`.
+- iOS 16 or later. Add `NSMicrophoneUsageDescription` to `Info.plist`, add these two lines to the top of `ios/Podfile`, then `pod install`:
+
+  ```ruby
+  source 'https://github.com/stackshiftCloud/stackshift-podspecs.git'
+  source 'https://cdn.cocoapods.org/'
+  ```
 - Android `minSdk` 24 or later, with `mavenCentral()` in the app's repositories. Add `<uses-permission android:name="android.permission.RECORD_AUDIO" />` to `AndroidManifest.xml`.
 
 Licensed under the MIT licence. Copyright (c) 2026 Stackshift Cloud Limited.
